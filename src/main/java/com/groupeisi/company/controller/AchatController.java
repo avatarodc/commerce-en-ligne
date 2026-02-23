@@ -20,7 +20,6 @@ import java.util.List;
 
 /**
  * Controller REST pour la gestion des achats.
- * Un achat incrémente automatiquement le stock du produit associé.
  * Base URL : /api/v1/achats
  */
 @RestController

@@ -2,13 +2,10 @@ package com.groupeisi.company.constants;
 
 /**
  * Constantes de messages liés au domaine Produit.
- * Tous les messages affichés dans les services, logs et exceptions
- * doivent être définis ici — aucun texte en dur dans le code métier.
  */
 public final class ProduitMessages {
 
     private ProduitMessages() {
-        // Classe utilitaire — instanciation interdite
     }
 
     // ── Messages de log ────────────────────────────────────────
