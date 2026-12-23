@@ -1,112 +1,51 @@
-# Commerce En Ligne - Spring Boot
+# Commerce en ligne — API Spring Boot
 
-## Stack technique
-- Java 17 + Spring Boot 3.2
-- MySQL 8 / H2 (tests)
-- MapStruct + Lombok
-- JUnit 5 + Mockito + AssertJ
-- Docker + Docker Compose
-- SonarQube + JaCoCo
+API REST de gestion d'une boutique en ligne (produits, utilisateurs, achats et ventes), construite avec Java 17 et Spring Boot 3.
 
-## Structure des packages
+*E-commerce REST API built with Java 17 and Spring Boot 3: products, users, purchases and sales.*
+
+## Technologies
+
+- **Langage :** Java 17
+- **Framework :** Spring Boot 3.2 (Web, Data JPA, Validation)
+- **Base de données :** MySQL 8 en exécution, H2 pour les tests
+- **Mapping :** MapStruct et Lombok
+- **Tests :** JUnit 5, Mockito, AssertJ
+- **Qualité :** SonarQube et JaCoCo (couverture)
+- **Conteneurisation :** Docker et Docker Compose
+
+## Structure
 
 ```
 com.groupeisi.company
-├── entities/          → Entités JPA (Produit, Achat, Vente)
-├── dto/               → Data Transfer Objects
-├── dao/               → Repositories Spring Data JPA
-├── mapper/            → Mappers MapStruct (entity ↔ dto)
-├── service/
-│   ├── IProduitService.java   → Interface
-│   ├── IAchatService.java     → Interface
-│   ├── IVenteService.java     → Interface
-│   └── impl/
-│       ├── ProduitServiceImpl.java
-│       ├── AchatServiceImpl.java
-│       └── VenteServiceImpl.java
-└── exception/         → Exceptions métier
+├── entities/   Utilisateurs, Produits, Achats, Ventes
+├── dto/        Objets de transfert
+├── mapper/     Interfaces MapStruct
+├── repository/ Accès aux données (Spring Data JPA)
+├── service/    Logique métier
+└── controller/ Points d'entrée REST
 ```
 
----
+## Lancer le projet
 
-## Lancer avec Docker
-
-### Démarrer toute la stack (App + MySQL + SonarQube)
-```bash
-docker-compose up -d
-```
-
-### Vérifier les logs de l'application
-```bash
-docker-compose logs -f app
-```
-
-### Arrêter la stack
-```bash
-docker-compose down
-```
-
-### Arrêter et supprimer les volumes (reset complet)
-```bash
-docker-compose down -v
-```
-
-### Rebuild de l'image après modification du code
-```bash
-docker-compose up -d --build app
-```
-
----
-
-## Lancer les tests
+Avec Docker et Docker Compose :
 
 ```bash
-# Tests unitaires seulement
-mvn test
-
-# Tests + rapport JaCoCo
-mvn verify
-
-# Le rapport HTML est généré dans :
-# target/site/jacoco/index.html
+git clone https://github.com/avatarodc/commerce-en-ligne.git
+cd commerce-en-ligne
+docker compose up --build
 ```
 
----
+Les identifiants présents dans `docker-compose.yml` servent uniquement au développement local (base MySQL locale).
 
-## Analyse SonarQube
+Sans Docker, il faut Java 17, Maven et une base MySQL, puis :
 
-### 1. Démarrer SonarQube
 ```bash
-docker-compose up -d sonarqube
-# Attendre ~2 min, puis accéder à : http://localhost:9000
-# Login par défaut : admin / admin
+./mvnw spring-boot:run
 ```
 
-> **Prérequis système** : SonarQube nécessite `vm.max_map_count >= 524288`
-> ```bash
-> sudo sysctl -w vm.max_map_count=524288
-> ```
+## Tests
 
-### 2. Créer un token dans SonarQube
-- Aller dans **My Account → Security → Generate Token**
-- Copier le token généré
-
-### 3. Lancer l'analyse
 ```bash
-mvn clean verify sonar:sonar \
-  -Dsonar.host.url=http://localhost:9000 \
-  -Dsonar.token=<VOTRE_TOKEN>
+./mvnw test
 ```
-
-### 4. Voir les résultats
-Accéder à : **http://localhost:9000/projects**
-
----
-
-## Accès aux services
-
-| Service     | URL                        | Identifiants          |
-|-------------|----------------------------|-----------------------|
-| Application | http://localhost:8080      | -                     |
-| SonarQube   | http://localhost:9000      | admin / admin         |
-| MySQL       | localhost:3307             | commerce_user / commerce_pass |
